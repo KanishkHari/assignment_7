@@ -1,0 +1,5 @@
+cat >> .gitignore << 'EOF'
+data/clean/
+data/transformed/
+data/features/
+EOF
