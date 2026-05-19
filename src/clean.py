@@ -8,11 +8,13 @@ df = pd.read_csv("data/raw/events.csv")
 # Drop rows with any missing fields
 df = df.dropna()
 
-# Drop rows with invalid event_type
-df = df[df["event_type"].str.lower().isin(VALID_EVENT_TYPES)]
+# Normalize event_type to lowercase, then drop invalid values
+df["event_type"] = df["event_type"].str.lower()
+df = df[df["event_type"].isin(VALID_EVENT_TYPES)]
 
-# Drop rows with non-positive duration_seconds
+# Drop rows with non-positive duration_seconds, cast to int
 df = df[df["duration_seconds"] > 0]
+df["duration_seconds"] = df["duration_seconds"].astype(int)
 
 # Normalize timestamp to ISO 8601 (YYYY-MM-DDTHH:MM:SS)
 def parse_ts(ts):
